@@ -1,0 +1,64 @@
+/* Reset Básico e Configuração de Tela */
+* { box-sizing: border-box; user-select: none; -webkit-user-select: none; touch-action: none; }
+body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #111; font-family: sans-serif; color: #fff; position: fixed; }
+canvas { display: block; width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
+
+/* Telas / Menus (Overlay) */
+.overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: none; /* Alterado de flex para none por padrão */ flex-direction: column; align-items: center; justify-content: center; z-index: 10; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.overlay.show { display: flex; opacity: 1; pointer-events: auto; }
+h1 { font-size: 3rem; margin-bottom: 10px; color: #ffdd66; text-transform: uppercase; letter-spacing: 2px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+p { color: #aaa; margin-bottom: 25px; text-align: center; max-width: 500px; padding: 0 20px; font-size: 1.1rem; line-height: 1.4; }
+button { background: #ffdd66; color: #111; border: none; padding: 15px 40px; font-size: 1.2rem; font-weight: bold; border-radius: 6px; cursor: pointer; margin: 10px; transition: all 0.2s; text-transform: uppercase; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+button:hover { background: #ffee88; transform: translateY(-2px); box-shadow: 0 6px 8px rgba(0,0,0,0.3); }
+button:active { transform: translateY(1px); box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+
+/* HUD (Interface durante o jogo) */
+#hud { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; display: none; z-index: 5; }
+body.playing #hud { display: block; }
+
+.top-bar { position: absolute; top: 20px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: center; }
+.hp-container { display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.6); padding: 10px 18px; border-radius: 10px; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.1); }
+.hp-bar-bg { width: 150px; height: 15px; background: #333; border-radius: 8px; overflow: hidden; border: 1px solid #555; }
+#hpFill { width: 100%; height: 100%; background: #2ecc71; transition: width 0.2s ease-out; }
+#hpText { font-weight: bold; font-size: 1.1rem; width: 40px; text-align: right; }
+.score-box { background: rgba(0,0,0,0.6); padding: 10px 20px; border-radius: 10px; font-weight: bold; font-size: 1.3rem; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.1); letter-spacing: 1px; }
+#btnPause { pointer-events: auto; background: rgba(0,0,0,0.5); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 8px 15px; font-size: 1rem; border-radius: 6px; cursor: pointer; }
+
+.bottom-bar { position: absolute; bottom: 20px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; }
+.ammo-box { background: rgba(0,0,0,0.6); padding: 12px 25px; border-radius: 10px; font-size: 1.6rem; font-weight: bold; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.1); letter-spacing: 2px; color: #f1c40f; }
+
+/* Controles Touch Mobile */
+#joyZone { position: absolute; bottom: 30px; left: 30px; width: 180px; height: 180px; pointer-events: auto; z-index: 4; display: none; /* Escondido no PC */ }
+body.mobile #joyZone { display: block; }
+#joyBase { position: absolute; width: 120px; height: 120px; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.3); border-radius: 50%; transform: translate(-50%, -50%); display: none; pointer-events: none; box-shadow: 0 0 15px rgba(0,0,0,0.5); }
+#joyKnob { position: absolute; top: 50%; left: 50%; width: 60px; height: 60px; background: rgba(255,255,255,0.5); border: 2px solid rgba(255,255,255,0.8); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; box-shadow: 0 0 10px rgba(0,0,0,0.3); }
+
+#lookZone { position: absolute; top: 0; right: 0; width: 50%; height: 100%; pointer-events: auto; z-index: 3; display: none; }
+body.mobile #lookZone { display: block; }
+
+.action-buttons { position: absolute; bottom: 30px; right: 30px; display: flex; gap: 15px; pointer-events: auto; align-items: flex-end; z-index: 4; display: none; }
+body.mobile .action-buttons { display: flex; }
+.round-btn { width: 70px; height: 70px; border-radius: 50%; background: rgba(0,0,0,0.6); border: 2px solid rgba(255,255,255,0.4); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: bold; backdrop-filter: blur(5px); }
+.round-btn.on { background: rgba(255,221,102,0.7); color: #111; border-color: #ffdd66; }
+#btnFire { width: 90px; height: 90px; background: rgba(231, 76, 60, 0.6); border-color: rgba(231, 76, 60, 0.9); font-size: 1.1rem; box-shadow: 0 0 15px rgba(231, 76, 60, 0.3); }
+
+/* Feedback Visual */
+#hitmark { position: absolute; top: 50%; left: 50%; width: 20px; height: 20px; transform: translate(-50%, -50%); pointer-events: none; opacity: 0; transition: opacity 0.1s; z-index: 6; }
+#hitmark::before, #hitmark::after { content: ''; position: absolute; background: #fff; border-radius: 2px; }
+#hitmark::before { top: 9px; left: 0; width: 20px; height: 3px; box-shadow: 0 0 5px rgba(255,255,255,0.8); }
+#hitmark::after { top: 0; left: 9px; width: 3px; height: 20px; box-shadow: 0 0 5px rgba(255,255,255,0.8); }
+#hitmark.show { opacity: 1; }
+#hitmark.kill::before, #hitmark.kill::after { background: #e74c3c; box-shadow: 0 0 8px rgba(231, 76, 60, 0.8); }
+
+#dmg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; box-shadow: inset 0 0 100px rgba(231, 76, 60, 0); pointer-events: none; transition: box-shadow 0.15s ease-out; z-index: 6; }
+#dmg.show { box-shadow: inset 0 0 100px rgba(231, 76, 60, 0.9); }
+
+#toast { position: absolute; top: 25%; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: #f1c40f; padding: 10px 20px; border-radius: 20px; font-size: 1.1rem; opacity: 0; pointer-events: none; transition: opacity 0.4s; backdrop-filter: blur(5px); z-index: 6; font-weight: bold; border: 1px solid rgba(241, 196, 15, 0.3); }
+
+/* Notificação de erro global */
+#globalError { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(192, 57, 43, 0.95); padding: 30px; border-radius: 15px; display: none; z-index: 100; text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.5); border: 2px solid #e74c3c; }
+#globalError h1 { color: #fff; font-size: 2rem; margin-bottom: 15px; }
+#globalError p { color: #f5f5f5; font-size: 1rem; margin-bottom: 10px; }
+
+/* Esconder barra de rolagem no iOS iframe */
+body { position: relative; height: 100%; overflow: hidden; }
